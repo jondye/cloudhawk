@@ -6,6 +6,12 @@ LE through Home Assistant's own Bluetooth adapters, including **ESPHome Bluetoot
 
 Protocol notes: [PROTOCOL.md](PROTOCOL.md). Design notes: [INTEGRATION_BRIEF.md](INTEGRATION_BRIEF.md).
 
+**Status:** early. The protocol has been mapped and tested on a real MB 400, and the integration
+passes its tests against a simulated mower, but it hasn't yet been run on a real Home Assistant
+install. Reports are welcome in [issues](https://github.com/jondye/cloudhawk/issues).
+
+This is an unofficial project. It isn't affiliated with or endorsed by Yard Force or Sumec.
+
 ## What you get
 
 | Entity | What it does |
@@ -44,18 +50,19 @@ Results of edge and spiral cuts are also fired as `cloudhawk_command_result` eve
 
 ### Manually
 
-1. Copy the `custom_components/cloudhawk` folder into your Home Assistant `config/custom_components/`
+1. Download this repository (Code → Download ZIP, or `git clone https://github.com/jondye/cloudhawk.git`).
+2. Copy the `custom_components/cloudhawk` folder into your Home Assistant `config/custom_components/`
    folder, e.g. with the Samba share or File editor add-on. The result should be
    `config/custom_components/cloudhawk/manifest.json`.
-2. Restart Home Assistant.
-3. The mower should appear under Settings → Devices & services as **Discovered**. If not, use
+3. Restart Home Assistant.
+4. The mower should appear under Settings → Devices & services as **Discovered**. If not, use
    **Add integration → CloudHawk Mower**.
 
 ### With HACS
 
-Push this folder to a GitHub repository, then in HACS: ⋮ → Custom repositories → add the repository
-URL as type **Integration**, and install *CloudHawk Mower*. Fill in `documentation`,
-`issue_tracker` and `codeowners` in `manifest.json` first.
+In HACS: ⋮ → Custom repositories → add `https://github.com/jondye/cloudhawk` as type
+**Integration**, then install *CloudHawk Mower* and restart Home Assistant. It isn't in the default
+HACS store.
 
 ## Troubleshooting
 
@@ -73,8 +80,12 @@ logger:
 |---|---|
 | `custom_components/cloudhawk/` | the integration (`mower.py` = BLE client, `coordinator.py` = HA glue) |
 | `tests/` | pytest tests with a fake MB 400 built from real captures |
-| `tools/` | field-test scripts used to map the protocol (`probe.py`, `control.py`, `session.py`) |
-| `logs/` | raw captures from the real mower |
+| `tools/` | field-test scripts used to map the protocol (`probe.py`, `control.py`, `session.py`, `esp_proxy.py`) |
+| `esphome/mower-proxy.yaml` | ESPHome config for an ESP32 Bluetooth proxy (put your own API key in) |
+
+The raw captures from the real mower that PROTOCOL.md cites (`logs/…`) aren't published: they
+contain the mower's address, serial number and PIN, and neighbours' Bluetooth devices. The
+same goes for the decompiled CloudHawk app (`decompiled/…`), which is Sumec's code.
 
 ### Running the tests
 
@@ -89,7 +100,7 @@ python3 -m pip install --user uv
 VIRTUAL_ENV=~/.cloudhawk-ha ~/.local/bin/uv pip install pytest-homeassistant-custom-component aiousbwatcher pyserial
 ```
 
-Then, from the repository folder (e.g. `/mnt/d/cloudhawk`):
+Then, from your clone of the repository:
 
 ```bash
 bash scripts/test.sh
@@ -97,3 +108,7 @@ bash scripts/test.sh
 
 `tools/cloudhawk_protocol.py` and `custom_components/cloudhawk/protocol.py` must stay identical;
 a test checks this.
+
+## License
+
+[MIT](LICENSE).

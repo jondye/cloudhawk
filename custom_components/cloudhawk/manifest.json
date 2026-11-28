@@ -7,13 +7,17 @@
       "connectable": true
     }
   ],
-  "codeowners": [],
+  "codeowners": [
+    "@jondye"
+  ],
   "config_flow": true,
-  "dependencies": ["bluetooth_adapters"],
-  "documentation": "https://github.com/",
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/jondye/cloudhawk",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/",
+  "issue_tracker": "https://github.com/jondye/cloudhawk/issues",
   "requirements": [],
   "version": "0.1.0"
 }

@@ -30,7 +30,7 @@ over Bluetooth LE: no cloud, no app. The owner also wants to work around two ann
 2. Leave it running and watch for a `cloudhawk_schedule_changed` event; note what happened just before.
 3. Try **Edge cut** inside a schedule window. It has only been seen refused (`05`, outside the window).
 4. Decide where the ESP32 lives and how it's powered (see Hardware below).
-5. Optionally publish to GitHub so it installs through HACS (see Publishing below).
+5. Optionally tag a release for HACS (see Publishing below; the repo is already public).
 
 ### Open protocol questions
 
@@ -121,11 +121,12 @@ checks this). The tools can't import the integration's copy without pulling in H
   Assistant is connected.
 - Explain hardware and behaviour plainly; the owner checks claims against what the mower actually does.
 
-## Publishing (when ready)
+## Publishing
 
-1. Create a public GitHub repo and push. Only the anonymised files are tracked.
-2. In `manifest.json`, fill in `documentation`, `issue_tracker` and `codeowners` (currently
-   placeholders), and bump `version`.
+1. ~~Create a public GitHub repo and push.~~ Done (2026-11-28): public at
+   https://github.com/jondye/cloudhawk, MIT licensed. Only the anonymised files are tracked.
+2. ~~Fill in `documentation`, `issue_tracker` and `codeowners` in `manifest.json`.~~ Done. Bump
+   `version` with each release.
 3. Tag a release (e.g. `v0.1.0`). HACS installs from releases or the default branch.
 4. Users add it in HACS as a custom repository (type Integration). Listing it in the default HACS
    store needs extra steps (brand icon, the HACS and hassfest GitHub Actions passing); check HACS's
