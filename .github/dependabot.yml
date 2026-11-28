@@ -1,0 +1,9 @@
+# Keep the GitHub Actions used in .github/workflows up to date.
+# Python packages are deliberately left out: the test packages aren't pinned (each run gets the
+# newest), and the field tools stay pinned to versions known to work with the mower.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
