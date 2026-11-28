@@ -1,0 +1,18 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private: never publish (kept in the private archive only)
+# - raw captures: real mower address, serial, PIN, neighbours' Bluetooth devices
+logs/
+# - the CloudHawk APK and its jadx output (Sumec's code)
+apk/
+decompiled/
+# - ESPHome secrets, if ever copied here
+esphome/secrets.yaml
+.esphome/
+
+# Unrelated to this project
+hdr-test/

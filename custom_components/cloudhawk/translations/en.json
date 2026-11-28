@@ -1,0 +1,43 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Set up the mower {name}? It must be in range of a Bluetooth adapter or ESPHome Bluetooth proxy, and the CloudHawk app should not be connected to it."
+      },
+      "user": {
+        "description": "Choose the mower to set up.",
+        "data": {
+          "address": "Mower"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This mower is already set up.",
+      "no_devices_found": "No CloudHawk mower found. Make sure it is awake and in range of a Bluetooth adapter or proxy.",
+      "not_supported": "This Bluetooth device is not a supported mower."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_voltage": { "name": "Battery voltage" },
+      "status": { "name": "Status" },
+      "activity": { "name": "Activity" },
+      "error": { "name": "Error" },
+      "mowing_time": { "name": "Total mowing time" },
+      "schedule": { "name": "Schedule" },
+      "mower_clock": { "name": "Mower clock" },
+      "firmware": { "name": "Firmware" }
+    },
+    "switch": {
+      "pause_mowing": { "name": "Pause mowing time" }
+    },
+    "button": {
+      "dock_and_stay": { "name": "Dock and stay" },
+      "resume_schedule": { "name": "Resume schedule" },
+      "edge_cut": { "name": "Edge cut" },
+      "spiral_cut": { "name": "Spiral cut" },
+      "sync_clock": { "name": "Sync clock" }
+    }
+  }
+}

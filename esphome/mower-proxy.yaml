@@ -1,0 +1,63 @@
+# ESPHome Bluetooth proxy for the CloudHawk / Yard Force MB 400 mower.
+#
+# Board: ESP32 dev board with ESP32-WROOM-32U-style module (external antenna, USB-C).
+# Attach the antenna before powering it.
+#
+# While investigating, the PC tools connect through this proxy:
+#   python tools/probe.py --proxy mower-proxy.local --proxy-key <api key> --address AA:BB:CC:DD:EE:FF
+#
+# The ESPHome dashboard in Home Assistant fills in wifi_ssid / wifi_password from its secrets.yaml.
+# Replace the api encryption key with the one the dashboard generated for this device
+# (or generate one at https://esphome.io/components/api#configuration-variables).
+
+esphome:
+  name: mower-proxy
+  friendly_name: Mower BLE proxy
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf # recommended for bluetooth_proxy (less memory use than Arduino)
+
+logger:
+
+api:
+  encryption:
+    key: "REPLACE_WITH_GENERATED_KEY"
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap: {} # fallback hotspot if Wi-Fi fails
+
+captive_portal:
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Active scanning also collects scan responses, which carry the mower's name (SN...).
+    active: true
+    # Short window leaves the shared radio free for Wi-Fi (ESPHome 2026.10 warns above 600 ms).
+    interval: 320ms
+    window: 300ms
+
+bluetooth_proxy:
+  # Allows connections (GATT), which the mower protocol needs. Passive proxies can't send commands.
+  active: true
+
+sensor:
+  # How well the proxy hears the mower; use it to choose where to mount the board/antenna.
+  - platform: ble_rssi
+    mac_address: "AA:BB:CC:DD:EE:FF"
+    name: Mower signal
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+  - platform: uptime
+    name: Uptime
+
+button:
+  - platform: restart
+    name: Restart

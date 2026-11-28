@@ -1,0 +1,2 @@
+- ESP32 mounted in mower vs mounted at the base
+- ESP32 enable_btm and enable_rrm (perhaps more useful if mounted in the mower)
