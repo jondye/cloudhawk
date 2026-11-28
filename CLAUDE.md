@@ -98,6 +98,9 @@ checks this). The tools can't import the integration's copy without pulling in H
   nearby neighbours' Bluetooth devices. PROTOCOL.md cites them by file name.
 - `apk/` and `decompiled/`: the CloudHawk APK (v2.1.7) and its jadx output. This is Sumec's code;
   never publish it. PROTOCOL.md cites paths inside `decompiled/sources/com/cloudhawk/`.
+- `_private/`: exported transcripts of the two original Claude sessions (`transcripts/`: the main
+  protocol + integration session, and the forked ESPHome proxy session) and the earlier Claude memory
+  note. Look there for the full reasoning behind any decision.
 - The repo uses placeholders: address `AA:BB:CC:DD:EE:FF`, name `SN0123456789`. The owner's real
   values are in the logs. The ESPHome API key and Wi-Fi details live in the owner's ESPHome builder,
   not here.

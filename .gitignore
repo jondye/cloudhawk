@@ -10,6 +10,8 @@ logs/
 # - the CloudHawk APK and its jadx output (Sumec's code)
 apk/
 decompiled/
+# - session transcripts and notes carried over in the private archive
+_private/
 # - ESPHome secrets, if ever copied here
 esphome/secrets.yaml
 .esphome/
