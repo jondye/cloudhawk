@@ -13,7 +13,7 @@ jobs:
     name: hassfest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
@@ -30,11 +30,11 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.14"
       - name: Install test dependencies
-        run: pip install pytest-homeassistant-custom-component aiousbwatcher pyserial
+        run: pip install pytest-homeassistant-custom-component aiousbwatcher pyserial serialx
       - name: Run tests
         run: python -m pytest -p no:cacheprovider

@@ -89,15 +89,16 @@ same goes for the decompiled CloudHawk app (`decompiled/…`), which is Sumec's 
 
 ### Running the tests
 
-Home Assistant does not run on Windows, so the tests run in WSL (or any Linux) with Python 3.13.
+Home Assistant does not run on Windows, so the tests run in WSL (or any Linux) with Python 3.14,
+the version the latest Home Assistant needs.
 
 One-time setup in WSL:
 
 ```bash
 python3 -m pip install --user uv
-~/.local/bin/uv python install 3.13
-~/.local/bin/uv venv --python 3.13 ~/.cloudhawk-ha
-VIRTUAL_ENV=~/.cloudhawk-ha ~/.local/bin/uv pip install pytest-homeassistant-custom-component aiousbwatcher pyserial
+~/.local/bin/uv python install 3.14
+~/.local/bin/uv venv --python 3.14 ~/.cloudhawk-ha
+VIRTUAL_ENV=~/.cloudhawk-ha ~/.local/bin/uv pip install pytest-homeassistant-custom-component aiousbwatcher pyserial serialx
 ```
 
 Then, from your clone of the repository:
